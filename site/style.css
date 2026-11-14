@@ -320,17 +320,14 @@ td:last-child {
 /* the logo sits beside the title, and above it on a phone */
 .logo {
   float: right;
+  width: 215px; /* 5px per pixel, so each one stays square and sharp */
   margin: 0 0 1rem 2rem;
-  font-size: 8.5px;
-  font-weight: 700;
-  line-height: 1.2;
-  font-feature-settings: "calt" 0; /* Maple Mono would join a run of - into one line */
 }
 
 @media (max-width: 640px) {
   .logo {
+    display: block;
     float: none;
-    width: fit-content;
     margin: 0 auto 2rem;
   }
 }

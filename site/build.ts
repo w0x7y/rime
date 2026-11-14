@@ -129,68 +129,54 @@ function portFiles(port: Port) {
   return path.includes("{slug}") ? VARIANTS.map((v) => path.replaceAll("{slug}", v.slug)) : [path];
 }
 
-// ------------------------------------------------------------------ the logo in ASCII
+// ------------------------------------------------------------------ the logo in pixels
 
 /**
- * The logo (assets/icon.svg) as ASCII art: six arms in blue, cyan and violet
- * with a pair of branches on each. It's turned a quarter turn so the slanted
- * arms run at 60°, which / and \ draw cleanly. Lines are laid out in columns
- * both ways (a row is two columns tall) and step one character along their
- * longer axis.
+ * The logo (assets/icon.svg) as pixel art: six arms in blue, cyan and violet
+ * with a pair of branches on each. A cell is lit when its center lies within
+ * half a cell of an arm, and each run of lit cells in a row is one rect.
  */
-function asciiLogo(cols = 41, rows = 21) {
+function pixelLogo(paint = (color: string) => `var(--rime-${color})`, size = 43) {
   const arms = [
-    { angle: 0, colour: "blue" },
-    { angle: 60, colour: "violet" },
-    { angle: 120, colour: "cyan" },
-    { angle: 180, colour: "blue" },
-    { angle: 240, colour: "violet" },
-    { angle: 300, colour: "cyan" },
+    { angle: -90, color: "blue" },
+    { angle: 90, color: "blue" },
+    { angle: -150, color: "cyan" },
+    { angle: 30, color: "cyan" },
+    { angle: 150, color: "violet" },
+    { angle: -30, color: "violet" },
   ];
-  const cells: ({ ch: string; colour: string } | null)[][] = Array.from({ length: rows }, () => Array(cols).fill(null));
-  const scale = cols / 184; // the icon's crystal spans 184 units
-  const centre = [Math.floor(cols / 2), Math.floor(rows / 2) * 2];
+  const cell = 4; // icon units per pixel, so 43 pixels span the 164-unit crystal with a margin
   const toward = ([x, y]: number[], length: number, deg: number) => [x + length * Math.cos((deg * Math.PI) / 180), y + length * Math.sin((deg * Math.PI) / 180)];
-  const glyph = (dx: number, dy: number) => {
-    const a = ((((Math.atan2(dy, dx) * 180) / Math.PI) % 180) + 180) % 180;
-    return a < 25 || a >= 155 ? "-" : a < 75 ? "\\" : a < 105 ? "|" : "/";
-  };
-  const draw = (from: number[], length: number, deg: number, colour: string) => {
-    const [dx, dy] = toward([0, 0], length * scale, deg);
-    const steps = Math.max(1, Math.round(Math.abs(dy) > Math.abs(dx) ? Math.abs(dy) / 2 : Math.abs(dx)));
-    for (let i = 1; i <= steps; i++) {
-      const x = Math.round(from[0] + (dx * i) / steps);
-      const y = Math.round((from[1] + (dy * i) / steps) / 2);
-      if (cells[y]?.[x] === null) cells[y][x] = { ch: glyph(dx, dy), colour };
-    }
-  };
-  for (const { angle, colour } of arms) {
-    draw(centre, 82, angle, colour);
+  const segments: { from: number[]; to: number[]; color: string }[] = [];
+  for (const { angle, color } of arms) {
+    segments.push({ from: [0, 0], to: toward([0, 0], 82, angle), color });
     for (const [dist, length] of [[48, 22], [68, 14]]) {
-      const base = toward(centre, dist * scale, angle);
-      for (const turn of [-60, 60]) draw(base, length, angle + turn, colour);
+      const base = toward([0, 0], dist, angle);
+      for (const turn of [-40, 40]) segments.push({ from: base, to: toward(base, length, angle + turn), color });
     }
   }
-  cells[centre[1] / 2][centre[0]] = { ch: "O", colour: "white" };
-  // one span per run of a color
-  const lines = cells.map((row) => {
-    let out = "";
-    let run = "";
-    let colour: string | undefined;
-    const flush = () => {
-      if (run) out += colour ? `<span style="color:var(--rime-${colour})">${esc(run)}</span>` : run;
-      run = "";
-    };
-    for (const cell of row) {
-      const c = cell?.colour;
-      if (c !== colour) flush();
-      colour = c;
-      run += cell?.ch ?? " ";
+  const distance = ([px, py]: number[], [ax, ay]: number[], [bx, by]: number[]) => {
+    const [dx, dy] = [bx - ax, by - ay];
+    const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+    return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+  };
+  const half = (size - 1) / 2;
+  const colorAt = (x: number, y: number) => {
+    const p = [(x - half) * cell, (y - half) * cell];
+    if (Math.hypot(p[0], p[1]) <= 1.5 * cell) return "white"; // a 3×3 center, as wide as the icon's dot
+    return segments.find((s) => distance(p, s.from, s.to) <= cell / 2)?.color;
+  };
+  const rects: string[] = [];
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; ) {
+      const color = colorAt(x, y);
+      let end = x + 1;
+      while (end < size && colorAt(end, y) === color) end++;
+      if (color) rects.push(`<rect x="${x}" y="${y}" width="${end - x}" height="1" style="fill:${paint(color)}"/>`);
+      x = end;
     }
-    flush();
-    return out.trimEnd();
-  });
-  return `<pre class="logo" role="img" aria-label="the rime logo, a six-armed frost crystal">${lines.join("\n")}</pre>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="the rime logo, a six-armed frost crystal">${rects.join("")}</svg>`;
 }
 
 // ------------------------------------------------------------------ html pieces
@@ -411,7 +397,7 @@ async function build() {
   });
 
   const blocks: Record<string, (port?: Port) => string> = {
-    logo: () => asciiLogo(),
+    logo: () => pixelLogo(),
     variants: () =>
       VARIANTS.map(
         (v) =>
@@ -482,6 +468,8 @@ async function build() {
 
   // assets: the stylesheet, the font, the icon, the social image and every port's files
   writeFileSync(join(OUT, "theme.css"), themeCss());
+  // the logo as a file of its own, in the default variant's colors
+  writeFileSync(join(import.meta.dir, "logo.svg"), pixelLogo((color) => DEFAULT.colours[color]) + "\n");
   cpSync(join(import.meta.dir, "style.css"), join(OUT, "style.css"));
   const fonts = join(import.meta.dir, "node_modules/@fontsource/maple-mono/files");
   for (const f of ["400-normal", "400-italic", "700-normal"]) cpSync(join(fonts, `maple-mono-latin-${f}.woff2`), join(OUT, "fonts", `maple-mono-${f}.woff2`));
