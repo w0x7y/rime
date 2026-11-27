@@ -3430,6 +3430,87 @@ def herdr(spec):
     return header(spec) + "[theme.custom]\n" + "".join(f'{k} = "{c[n]}"\n' for k, n in tokens.items())
 
 
+def t3_code_colors(spec):
+    """T3 Code's 62 color roles for one variant: chat and terminal on bg, sidebar and code on bg_dark, cards on bg_alt."""
+    c = colours(spec)
+    return {
+        "canvas": c["bg"],
+        "chrome": c["bg_dark"],
+        "toolbar": c["bg"],
+        "toolbarForeground": c["fg"],
+        "toolbarBorder": c["border"],
+        "toolbarControl": c["bg_alt"],
+        "toolbarControlForeground": c["fg"],
+        "toolbarControlHover": c["bg_sel"],
+        "surface": c["bg_alt"],
+        "surfaceRaised": c["bg_alt"],
+        "surfaceOverlay": c["bg_alt"],
+        "text": c["fg"],
+        "textMuted": c["muted"],
+        "border": c["border"],
+        "input": c["bg_sel"],
+        "focus": c["blue"],
+        "accent": c["blue"],
+        "accentForeground": c["bg_dark"],
+        "secondary": c["bg_alt"],
+        "secondaryForeground": c["fg"],
+        "muted": c["bg_alt"],
+        "mutedForeground": c["muted"],
+        "placeholder": c["comment"],
+        "secondaryLabel": c["muted"],
+        "iconMuted": c["muted"],
+        "error": c["red"],
+        "errorForeground": lift(spec, c["red"], 0.22),
+        "errorSurface": c["diag_error"],
+        "warning": c["yellow"],
+        "warningForeground": lift(spec, c["yellow"], 0.22),
+        "warningSurface": c["diag_warn"],
+        "update": c["blue"],
+        "updateForeground": c["blue"],
+        "updateSurface": c["diag_info"],
+        "accentSurface": c["bg_sel"],
+        "accentSurfaceForeground": c["fg_bright"],
+        "messageSurface": c["bg_alt"],
+        "messageForeground": c["fg"],
+        "messageAction": c["blue"],
+        "messageActionForeground": c["bg_dark"],
+        "messageActionHover": lift(spec, c["blue"], 0.22),
+        "codeBackground": c["bg_dark"],
+        "codeForeground": c["fg"],
+        "searchMatchBackground": mix(c["bg"], c["yellow"], 0.25),
+        "searchMatchForeground": c["fg_bright"],
+        "searchMatchActiveBackground": c["yellow"],
+        "searchMatchActiveForeground": c["bg_dark"],
+        "sidebar": c["bg_dark"],
+        "sidebarForeground": c["fg"],
+        "sidebarMutedForeground": c["muted"],
+        "sidebarControlSurface": c["bg_alt"],
+        "sidebarRowHover": mix(c["bg_dark"], c["fg"], 0.08),
+        "sidebarRowActive": mix(c["bg_dark"], c["fg"], 0.14),
+        "sidebarRowSelected": mix(c["bg_dark"], c["fg"], 0.12),
+        "sidebarBorder": c["border"],
+        "terminalBackground": c["bg"],
+        "terminalForeground": c["fg"],
+        "terminalCursor": c["blue"],
+        "terminalSelection": mix(c["bg"], c["blue"], 0.24),
+        "terminalScrollbar": mix(c["bg"], c["comment"], 0.30),
+        "terminalScrollbarHover": mix(c["bg"], c["comment"], 0.55),
+    }
+
+
+def t3_code(spec, counterpart=None):
+    """A T3 Code theme JSON. Pairs dark variants with Frost under variants.light (and Frost with Rime under variants.dark) so system appearance stays in Rime."""
+    theme = {
+        "version": 1,
+        "name": spec["name"],
+        "appearance": spec["appearance"],
+        "colors": t3_code_colors(spec),
+    }
+    if counterpart and counterpart["appearance"] != spec["appearance"]:
+        theme["variants"] = {counterpart["appearance"]: t3_code_colors(counterpart)}
+    return json.dumps(theme, indent=2) + "\n"
+
+
 def swatch_svg(spec):
     """A small palette strip for the README."""
     p = spec["palette"]
@@ -3601,6 +3682,11 @@ def site_data(specs, downloads):
 def build(specs, licence):
     """Every generated file as {path relative to the repository: contents}. Writes nothing."""
     files = {}
+    # T3 Code themes carry the opposite appearance under variants so system mode pairs dark variants with Frost and Frost with Rime
+    t3_counterpart = {
+        "dark": next((s for s in specs if s["appearance"] == "light"), None),
+        "light": next((s for s in specs if s["appearance"] == "dark"), None),
+    }
     for spec in specs:
         slug = spec["slug"]
         key = nvim_key(slug)
@@ -3614,6 +3700,9 @@ def build(specs, licence):
         )
         for _, path, text in PER_VARIANT:
             files[path.format(slug=slug)] = text(spec)
+        files[f"general/t3-code/{slug}.json"] = t3_code(
+            spec, t3_counterpart[spec["appearance"]]
+        )
         files[f"assets/palette-{slug}.svg"] = swatch_svg(spec)
         # a yazi flavor is a folder; its code previews take the bat theme under the name yazi looks for
         files[f"general/yazi/{slug}.yazi/tmtheme.xml"] = bat(spec)
@@ -3627,7 +3716,9 @@ def build(specs, licence):
     # extension folders are published on their own, so each carries the licence
     for folder in ("zed", "vscode"):
         files[f"{folder}/LICENSE"] = licence
-    downloads = {port: path for port, path, _ in PER_VARIANT + ALL_IN_ONE}
+    downloads = {port: path for port, path, _ in PER_VARIANT + ALL_IN_ONE} | {
+        "t3-code": "general/t3-code/{slug}.json",
+    }
     files["site/data.json"] = json.dumps(site_data(specs, downloads), indent=2) + "\n"
     return files
 

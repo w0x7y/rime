@@ -328,6 +328,24 @@ class FirefoxColor(unittest.TestCase):
         self.assertEqual(lzma.decompress(stream, format=lzma.FORMAT_ALONE), packed)
 
 
+class T3Code(unittest.TestCase):
+    def test_pairs_each_variant_with_the_opposite_appearance(self):
+        specs, licence = build.load()
+        files = build.build(specs, licence)
+        frost_colors = build.t3_code_colors(next(s for s in specs if s["slug"] == "rime-frost"))
+        rime_colors = build.t3_code_colors(specs[0])
+        for spec in specs:
+            theme = json.loads(files[f"general/t3-code/{spec['slug']}.json"])
+            self.assertEqual(theme["version"], 1, spec["slug"])
+            self.assertEqual(theme["name"], spec["name"], spec["slug"])
+            self.assertEqual(theme["appearance"], spec["appearance"], spec["slug"])
+            other = "light" if spec["appearance"] == "dark" else "dark"
+            expected_other = frost_colors if other == "light" else rime_colors
+            self.assertEqual(theme["variants"], {other: expected_other}, spec["slug"])
+            for role, value in theme["colors"].items():
+                self.assertRegex(value, r"^#[0-9a-f]{6}$", f"{spec['slug']}: {role}")
+
+
 class Docs(unittest.TestCase):
     """Prose that quotes generated values, so a release or palette change can't leave it behind."""
 

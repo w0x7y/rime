@@ -317,6 +317,17 @@ echo 'config.source("rime.py")' >> ~/.config/qutebrowser/config.py
 
 Then run `:config-source`. If `config.py` is new, put `config.load_autoconfig()` above that line, or the settings you change inside qutebrowser stop loading. On macOS the folder is `~/.qutebrowser`.
 
+## T3 Code
+
+A JSON theme per variant for T3 Code. The chat and terminal take the background, the sidebar and code blocks the darker chrome shade, and cards and messages the popup shade, with blue for focus and actions. Each dark variant pairs with Rime Frost under `variants.light` (and Frost pairs with Rime under `variants.dark`), so system appearance stays in Rime.
+
+```sh
+mkdir -p ~/.t3/userdata/themes
+cp t3-code/rime.json ~/.t3/userdata/themes/
+```
+
+Then pick Rime in T3 Code's appearance settings.
+
 ## fish
 
 A theme per variant for fish's `fish_config theme`. The command line follows the same syntax roles as the editor ports.
