@@ -328,6 +328,14 @@ cp t3-code/rime.json ~/.t3/userdata/themes/
 
 Then pick Rime in T3 Code's appearance settings.
 
+## Retint
+
+A config for [Retint](https://github.com/w0x7y/retint), a Firefox and Chromium extension that recolors every website. Pages take the background, buttons, inputs and code the popup shade, and hovers and selected text the selection gray. Links are blue, and violet once visited.
+
+A config holds a dark and a light scheme, and Retint follows the system appearance, so there is a file for each dark variant (no `rime-frost.json`), and each has Rime Frost as its light side.
+
+Open Retint's settings (Firefox: `about:addons` → Retint → Preferences; Chromium: right-click its toolbar button → Options), click **Import** and pick `retint/rime.json`. The config sets colors only, so your font and corner sizes stay as they are.
+
 ## fish
 
 A theme per variant for fish's `fish_config theme`. The command line follows the same syntax roles as the editor ports.

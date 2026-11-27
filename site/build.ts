@@ -55,7 +55,8 @@ function themeCss() {
 
 // ------------------------------------------------------------------ ports, docs and syntax roles
 
-type Port = { slug: string; name: string; group: "editors" | "terminals" | "apps" | "desktop" | "more"; blurb: string };
+// darkOnly: a file per dark variant only, as Retint's carry Frost as their light side
+type Port = { slug: string; name: string; group: "editors" | "terminals" | "apps" | "desktop" | "more"; blurb: string; darkOnly?: boolean };
 
 const GROUPS = [
   { id: "editors", label: "editors" },
@@ -91,6 +92,7 @@ const PORTS: Port[] = [
   { slug: "telegram", name: "telegram", group: "apps", blurb: "a desktop palette" },
   { slug: "qutebrowser", name: "qutebrowser", group: "apps", blurb: "the keyboard browser" },
   { slug: "t3-code", name: "t3 code", group: "apps", blurb: "a json theme per variant" },
+  { slug: "retint", name: "retint", group: "apps", blurb: "every website, dark and light", darkOnly: true },
   { slug: "noctalia", name: "noctalia", group: "desktop", blurb: "the desktop shell" },
   { slug: "hyprland", name: "hyprland", group: "desktop", blurb: "borders and groups, in lua" },
   { slug: "dunst", name: "dunst", group: "desktop", blurb: "notifications" },
@@ -127,7 +129,8 @@ const DOCS = [
 function portFiles(port: Port) {
   const path = DATA.downloads[port.slug];
   if (!path) return [];
-  return path.includes("{slug}") ? VARIANTS.map((v) => path.replaceAll("{slug}", v.slug)) : [path];
+  const variants = VARIANTS.filter((v) => !port.darkOnly || v.appearance === "dark");
+  return path.includes("{slug}") ? variants.map((v) => path.replaceAll("{slug}", v.slug)) : [path];
 }
 
 // ------------------------------------------------------------------ the logo in pixels

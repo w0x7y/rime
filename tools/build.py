@@ -3511,6 +3511,27 @@ def t3_code(spec, counterpart=None):
     return json.dumps(theme, indent=2) + "\n"
 
 
+def retint_colors(spec):
+    """Retint's nine color roles for one variant: pages on bg, buttons, inputs and code on bg_alt, hover and selected text on bg_sel."""
+    c = colours(spec)
+    return {
+        "background": c["bg"],
+        "surface": c["bg_alt"],
+        "selection": c["bg_sel"],
+        "border": c["border"],
+        "text": c["fg"],
+        "heading": c["fg_bright"],
+        "muted": c["muted"],
+        "link": c["blue"],
+        "visited": c["violet"],
+    }
+
+
+def retint(spec, light):
+    """A Retint config: a dark variant, with a light one for when the system is light. No font or corner sizes, which are the user's to pick."""
+    return json.dumps({"dark": retint_colors(spec), "light": retint_colors(light)}, indent=2) + "\n"
+
+
 def swatch_svg(spec):
     """A small palette strip for the README."""
     p = spec["palette"]
@@ -3683,8 +3704,9 @@ def build(specs, licence):
     """Every generated file as {path relative to the repository: contents}. Writes nothing."""
     files = {}
     # T3 Code themes carry the opposite appearance under variants so system mode pairs dark variants with Frost and Frost with Rime
+    light = next((s for s in specs if s["appearance"] == "light"), None)
     t3_counterpart = {
-        "dark": next((s for s in specs if s["appearance"] == "light"), None),
+        "dark": light,
         "light": next((s for s in specs if s["appearance"] == "dark"), None),
     }
     for spec in specs:
@@ -3703,6 +3725,9 @@ def build(specs, licence):
         files[f"general/t3-code/{slug}.json"] = t3_code(
             spec, t3_counterpart[spec["appearance"]]
         )
+        # a Retint config holds both appearances, so each dark variant carries Frost as its light side
+        if spec["appearance"] == "dark" and light:
+            files[f"general/retint/{slug}.json"] = retint(spec, light)
         files[f"assets/palette-{slug}.svg"] = swatch_svg(spec)
         # a yazi flavor is a folder; its code previews take the bat theme under the name yazi looks for
         files[f"general/yazi/{slug}.yazi/tmtheme.xml"] = bat(spec)
@@ -3718,6 +3743,7 @@ def build(specs, licence):
         files[f"{folder}/LICENSE"] = licence
     downloads = {port: path for port, path, _ in PER_VARIANT + ALL_IN_ONE} | {
         "t3-code": "general/t3-code/{slug}.json",
+        "retint": "general/retint/{slug}.json",
     }
     files["site/data.json"] = json.dumps(site_data(specs, downloads), indent=2) + "\n"
     return files

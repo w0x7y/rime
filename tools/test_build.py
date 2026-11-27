@@ -346,6 +346,23 @@ class T3Code(unittest.TestCase):
                 self.assertRegex(value, r"^#[0-9a-f]{6}$", f"{spec['slug']}: {role}")
 
 
+class Retint(unittest.TestCase):
+    def test_pairs_each_dark_variant_with_frost(self):
+        specs, licence = build.load()
+        files = build.build(specs, licence)
+        frost = build.retint_colors(next(s for s in specs if s["slug"] == "rime-frost"))
+        self.assertNotIn("general/retint/rime-frost.json", files)
+        for spec in specs:
+            if spec["appearance"] != "dark":
+                continue
+            config = json.loads(files[f"general/retint/{spec['slug']}.json"])
+            self.assertEqual(config, {"dark": build.retint_colors(spec), "light": frost}, spec["slug"])
+            for scheme in config.values():
+                self.assertEqual(len(scheme), 9, spec["slug"])
+                for role, value in scheme.items():
+                    self.assertRegex(value, r"^#[0-9a-f]{6}$", f"{spec['slug']}: {role}")
+
+
 class Docs(unittest.TestCase):
     """Prose that quotes generated values, so a release or palette change can't leave it behind."""
 

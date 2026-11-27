@@ -697,6 +697,7 @@
     "zed": "zed/themes/rime.json",
     "windows-terminal": "general/windows-terminal/rime.json",
     "spicetify": "general/spicetify/color.ini",
-    "t3-code": "general/t3-code/{slug}.json"
+    "t3-code": "general/t3-code/{slug}.json",
+    "retint": "general/retint/{slug}.json"
   }
 }

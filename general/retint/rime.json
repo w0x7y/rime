@@ -1,0 +1,24 @@
+{
+  "dark": {
+    "background": "#23272e",
+    "surface": "#2b3038",
+    "selection": "#3a404b",
+    "border": "#333842",
+    "text": "#c3ccd9",
+    "heading": "#dce2eb",
+    "muted": "#9aa4b6",
+    "link": "#7aa4e4",
+    "visited": "#bb98d6"
+  },
+  "light": {
+    "background": "#eef1f5",
+    "surface": "#e3e7ee",
+    "selection": "#d2d8e2",
+    "border": "#dbe0e8",
+    "text": "#363d4a",
+    "heading": "#272d37",
+    "muted": "#566073",
+    "link": "#2e62c0",
+    "visited": "#7650c4"
+  }
+}
