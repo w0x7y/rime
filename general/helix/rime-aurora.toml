@@ -19,7 +19,7 @@
 "comment" = { fg = "comment", modifiers = ["italic"] }
 "variable" = { fg = "fg" }
 "variable.builtin" = { fg = "cyan" }
-"variable.parameter" = { fg = "fg" }
+"variable.parameter" = { fg = "parameter" }
 "variable.other.member" = { fg = "fg" }
 "label" = { fg = "yellow" }
 "punctuation" = { fg = "steel" }
@@ -35,7 +35,7 @@
 "operator" = { fg = "muted" }
 "function" = { fg = "blue" }
 "function.builtin" = { fg = "cyan" }
-"function.macro" = { fg = "cyan" }
+"function.macro" = { fg = "macro" }
 "function.special" = { fg = "yellow" }
 "tag" = { fg = "red" }
 "namespace" = { fg = "yellow" }
@@ -128,6 +128,8 @@ bg_dark = "#17191e"
 border = "#2c3039"
 colorcolumn = "#20242a"
 whitespace = "#474f5e"
+parameter = "#f3b087"
+macro = "#a2f091"
 diff_add = "#263e38"
 diff_change = "#222f3f"
 diff_text = "#2b4666"

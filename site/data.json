@@ -82,6 +82,14 @@
       "slot": null
     },
     {
+      "name": "parameter",
+      "slot": null
+    },
+    {
+      "name": "macro",
+      "slot": null
+    },
+    {
       "name": "diff_add",
       "slot": null
     },
@@ -149,6 +157,8 @@
         "border": "#333842",
         "colorcolumn": "#272c33",
         "whitespace": "#4b5262",
+        "parameter": "#dfad9a",
+        "macro": "#bfd4a2",
         "diff_add": "#354241",
         "diff_change": "#2d3644",
         "diff_text": "#3d4d65",
@@ -187,6 +197,8 @@
         "border": "#3a404b",
         "colorcolumn": "#2e343c",
         "whitespace": "#525a6a",
+        "parameter": "#e2ab97",
+        "macro": "#b6da9f",
         "diff_add": "#384847",
         "diff_change": "#323e4d",
         "diff_text": "#3e546f",
@@ -225,6 +237,8 @@
         "border": "#2c3039",
         "colorcolumn": "#20242a",
         "whitespace": "#474f5e",
+        "parameter": "#f3b087",
+        "macro": "#a2f091",
         "diff_add": "#263e38",
         "diff_change": "#222f3f",
         "diff_text": "#2b4666",
@@ -263,6 +277,8 @@
         "border": "#252830",
         "colorcolumn": "#191c21",
         "whitespace": "#444b5a",
+        "parameter": "#c2bcbe",
+        "macro": "#86e0c2",
         "diff_add": "#233331",
         "diff_change": "#1f2736",
         "diff_text": "#2f3f5d",
@@ -301,6 +317,8 @@
         "border": "#dbe0e8",
         "colorcolumn": "#e9ecf2",
         "whitespace": "#b1b8c4",
+        "parameter": "#9f5134",
+        "macro": "#56702a",
         "diff_add": "#d0dfdc",
         "diff_change": "#d7e0ef",
         "diff_text": "#b4c6e5",
@@ -401,7 +419,7 @@
     },
     {
       "role": "variable.parameter",
-      "colour": "fg",
+      "colour": "parameter",
       "style": "",
       "note": ""
     },
@@ -431,7 +449,7 @@
     },
     {
       "role": "function.macro",
-      "colour": "cyan",
+      "colour": "macro",
       "style": "",
       "note": ""
     },

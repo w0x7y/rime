@@ -72,7 +72,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#c8d2e2</string>
+				<string>#f3b087</string>
 			</dict>
 		</dict>
 		<dict>
@@ -237,7 +237,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#38dce8</string>
+				<string>#a2f091</string>
 			</dict>
 		</dict>
 		<dict>

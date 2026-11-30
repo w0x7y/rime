@@ -354,7 +354,7 @@
 						"color": "#c3ccd9"
 					},
 					"variable.parameter": {
-						"color": "#c3ccd9"
+						"color": "#dfad9a"
 					},
 					"variable.special": {
 						"color": "#7cc4d0"
@@ -716,7 +716,7 @@
 						"color": "#c5cedd"
 					},
 					"variable.parameter": {
-						"color": "#c5cedd"
+						"color": "#e2ab97"
 					},
 					"variable.special": {
 						"color": "#6fd0d8"
@@ -1078,7 +1078,7 @@
 						"color": "#c8d2e2"
 					},
 					"variable.parameter": {
-						"color": "#c8d2e2"
+						"color": "#f3b087"
 					},
 					"variable.special": {
 						"color": "#38dce8"
@@ -1440,7 +1440,7 @@
 						"color": "#c2cde0"
 					},
 					"variable.parameter": {
-						"color": "#c2cde0"
+						"color": "#c2bcbe"
 					},
 					"variable.special": {
 						"color": "#4fb4dc"
@@ -1802,7 +1802,7 @@
 						"color": "#363d4a"
 					},
 					"variable.parameter": {
-						"color": "#363d4a"
+						"color": "#9f5134"
 					},
 					"variable.special": {
 						"color": "#0f7480"

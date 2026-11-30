@@ -327,7 +327,7 @@
 			"name": "Parameters",
 			"scope": ["variable.parameter"],
 			"settings": {
-				"foreground": "#c8d2e2"
+				"foreground": "#f3b087"
 			}
 		},
 		{
@@ -480,7 +480,7 @@
 				"entity.name.function.preprocessor"
 			],
 			"settings": {
-				"foreground": "#38dce8"
+				"foreground": "#a2f091"
 			}
 		},
 		{
@@ -860,13 +860,13 @@
 		"variable.defaultLibrary": "#38dce8",
 		"function.defaultLibrary": "#38dce8",
 		"selfKeyword": "#38dce8",
-		"parameter": "#c8d2e2",
+		"parameter": "#f3b087",
 		"variable": "#c8d2e2",
 		"property": "#c8d2e2",
 		"enumMember": "#ff8fe0",
 		"function": "#4fa2ff",
 		"method": "#4fa2ff",
-		"macro": "#38dce8",
+		"macro": "#a2f091",
 		"decorator": "#38dce8",
 		"lifetime": {
 			"foreground": "#ff8fe0",

@@ -101,6 +101,10 @@ def colours(spec):
     r["border"] = mix(r["bg_alt"], r["bg_sel"], 0.5)
     r["colorcolumn"] = mix(r["bg"], r["bg_alt"], 0.5)
     r["whitespace"] = mix(r["comment"], r["bg"], 0.45)
+    # parameters and macros get hues no other role uses: peach between red and yellow,
+    # lime between yellow and green (the widest gap, so macros stand apart from calls)
+    r["parameter"] = mix(r["red"], r["yellow"], 0.5)
+    r["macro"] = mix(r["green"], r["yellow"], 0.5)
     # backgrounds: an accent blended most of the way into bg
     for name, col, t in [
         ("diff_add", "green", 0.85),
@@ -157,12 +161,12 @@ SYNTAX = {
     "constant.builtin": ("cyan", "", "null, undefined"),
     "variable": ("fg", "", ""),
     "variable.builtin": ("cyan", "", "self, this"),
-    "variable.parameter": ("fg", "", ""),
+    "variable.parameter": ("parameter", "", ""),
     "variable.member": ("fg", "", "fields and property access"),
     "property": ("red", "", "keys in key/value data such as JSON, YAML and CSS"),
     "function": ("blue", "", ""),
     "function.builtin": ("cyan", "", ""),
-    "function.macro": ("cyan", "", ""),
+    "function.macro": ("macro", "", ""),
     "constructor": ("cyan", "", ""),
     "attribute": ("cyan", "", "decorators and annotations"),
     "type": ("yellow", "", ""),
@@ -2700,8 +2704,9 @@ FISH_SYNTAX = {
     "quote": "string",
     "redirection": "operator",
     "end": "operator",
-    "param": "variable.parameter",
-    "option": "variable.parameter",
+    # command arguments, not function parameters, so they keep the plain text color
+    "param": "variable",
+    "option": "variable",
     "comment": "comment",
     "operator": "operator",
     "escape": "string.escape",

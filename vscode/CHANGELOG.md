@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Parameters are peach and macros lime, hues no other kind of code uses, so they stand out from variables and from function calls. Parameters were the plain text color and macros teal.
+
 ## 0.5.1
 
 - The repository moved to `w0x7y/rime`, so the extension's repository, issues and homepage links point there.

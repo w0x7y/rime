@@ -55,7 +55,7 @@
     {
       "name": "Parameters",
       "scope": "variable.parameter",
-      "foreground": "#c3ccd9"
+      "foreground": "#dfad9a"
     },
     {
       "name": "Properties",
@@ -130,7 +130,7 @@
     {
       "name": "Macros",
       "scope": "entity.name.function.macro, entity.name.function.preprocessor",
-      "foreground": "#7cc4d0"
+      "foreground": "#bfd4a2"
     },
     {
       "name": "Decorators and attributes",

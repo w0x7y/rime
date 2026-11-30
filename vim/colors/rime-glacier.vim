@@ -95,7 +95,7 @@ hi Exception guifg=#e07a90 ctermfg=174 gui=NONE cterm=NONE
 hi PreProc guifg=#e3dc9e ctermfg=187 gui=NONE cterm=NONE
 hi Include guifg=#ae94f0 ctermfg=141 gui=NONE cterm=NONE
 hi Define guifg=#ae94f0 ctermfg=141 gui=NONE cterm=NONE
-hi Macro guifg=#6fd0d8 ctermfg=80 gui=NONE cterm=NONE
+hi Macro guifg=#b6da9f ctermfg=151 gui=NONE cterm=NONE
 hi PreCondit guifg=#e3dc9e ctermfg=187 gui=NONE cterm=NONE
 hi Type guifg=#e3dc9e ctermfg=187 gui=NONE cterm=NONE
 hi StorageClass guifg=#ae94f0 ctermfg=141 gui=NONE cterm=NONE
