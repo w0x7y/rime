@@ -75,6 +75,7 @@ const PORTS: Port[] = [
   { slug: "sublime", name: "sublime text", group: "editors", blurb: "a color scheme" },
   { slug: "vim", name: "vim", group: "editors", blurb: "vimscript, with 256-color fallbacks" },
   { slug: "micro", name: "micro", group: "editors", blurb: "a colorscheme file" },
+  { slug: "vis", name: "vis", group: "editors", blurb: "a lua theme, with plugin colors" },
   { slug: "emacs", name: "emacs", group: "editors", blurb: "a deftheme per variant" },
   { slug: "kitty", name: "kitty", group: "terminals", blurb: "an include file" },
   { slug: "alacritty", name: "alacritty", group: "terminals", blurb: "a toml import" },

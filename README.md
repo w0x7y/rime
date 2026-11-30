@@ -79,6 +79,10 @@ put `general/emacs/rime-theme.el` into a folder on `custom-theme-load-path`, the
 
 put `general/micro/rime.micro` into `~/.config/micro/colorschemes/`, then `set colorscheme rime`
 
+**[vis](./vis)**
+
+put `vis/rime.lua` into `~/.config/vis/themes/`, then `:set theme rime`
+
 **[sublime text](./general#sublime-text)**
 
 put `general/sublime/rime.sublime-color-scheme` into your `Packages/User` folder, then `UI: Select Color Scheme`

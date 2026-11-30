@@ -1798,6 +1798,225 @@ def emacs(spec):
     )
 
 
+# --------------------------------------------------------------------------- vis
+
+# vis's style tags (vis.lexers.STYLE_<tag>) and the syntax role each takes, with any attribute vis adds.
+# vis-treesitter and vis-semantic-tokens look up the finer tags (KEYWORD_CONDITIONAL, FUNCTION_MACRO...).
+VIS_SYNTAX = {
+    "COMMENT": "comment",
+    "STRING": "string",
+    "STRING_ESCAPE": "string.escape",
+    "STRING_SPECIAL": "string.special",
+    "STRING_SYMBOL": "string.special.symbol",
+    "REGEX": "string.regexp",
+    "NUMBER": "number",
+    "BOOLEAN": "boolean",
+    "CONSTANT": "constant",
+    "CONSTANT_BUILTIN": "constant.builtin",
+    "IDENTIFIER": "variable",
+    "VARIABLE": "variable",
+    "VARIABLE_PARAMETER": "variable.parameter",
+    "VARIABLE_BUILTIN": "variable.builtin",
+    "PROPERTY": "property",
+    "FUNCTION": "function",
+    "FUNCTION_BUILTIN": "function.builtin",
+    "FUNCTION_MACRO": "function.macro",
+    "CONSTRUCTOR": "constructor",
+    "ANNOTATION": "attribute",
+    "CLASS": "type",
+    "TYPE": "type",
+    "TYPE_BUILTIN": "type.builtin",
+    "MODULE": "module",
+    "LIFETIME": "lifetime",
+    "LABEL": "label",
+    "KEYWORD": "keyword",
+    "KEYWORD_CONDITIONAL": "keyword.conditional",
+    "KEYWORD_REPEAT": "keyword.repeat",
+    "KEYWORD_RETURN": "keyword.return",
+    "KEYWORD_EXCEPTION": "keyword.exception",
+    "KEYWORD_DIRECTIVE": "keyword.directive",
+    "PREPROCESSOR": "keyword.directive",
+    "OPERATOR": "operator",
+    "PUNCTUATION": "punctuation",
+    "PUNCTUATION_SPECIAL": "punctuation.special",
+    "EMBEDDED": "punctuation.special",
+    "TAG": "tag",
+    "TAG_CHARS": "punctuation",
+    "TAG_UNKNOWN": ("tag", "italics"),
+    "ATTRIBUTE": "tag.attribute",
+    "ATTRIBUTE_UNKNOWN": ("tag.attribute", "italics"),
+    "PSEUDOCLASS": "selector.pseudo",
+    "PSEUDOELEMENT": "selector.pseudo",
+    "HEADING": "markup.heading",
+    "BOLD": "markup.strong",
+    "ITALIC": "markup.italic",
+    "CODE": "markup.raw",
+    "LINK": "markup.link.url",
+    "REFERENCE": "markup.link.label",
+    "LIST": "markup.list",
+    "ADDITION": "diff.plus",
+    "DELETION": "diff.minus",
+    "CHANGE": "diff.delta",
+    # LaTeX: commands are keywords, sections headings, environments types and math numbers
+    "COMMAND": "keyword",
+    "COMMAND_SECTION": "markup.heading",
+    "ENVIRONMENT": "type",
+    "ENVIRONMENT_MATH": "number",
+    # compiler output's line and column numbers
+    "LINE": "number",
+    "COLUMN": "number",
+}
+VIS_ATTRS = {"italic": "italics", "bold": "bold", "underline": "underlined"}
+
+# The theme around the syntax tags, as Lua. `c` holds the colour names and `fg` builds a style from one.
+VIS_SETUP = r"""
+local function fg(name, attrs)
+	return 'fore:' .. c[name] .. (attrs and ',' .. attrs or '')
+end
+
+-- A background that keeps the one under it: 'default' on later vis.
+-- vis 0.9 keeps only its default colors, black when it redefines the palette
+local keep_bg = 'default'
+local vis09 = not vis.ui.style_push -- later vis keeps styles in vis.ui
+if vis09 and vis.options.changecolors and os.execute('tput ccc >/dev/null 2>&1') then
+	local tput = io.popen('tput colors 2>/dev/null')
+	local colors = tput and tonumber(tput:read('l') or '')
+	if tput then tput:close() end
+	if colors and colors >= 256 then
+		keep_bg = 'black'
+	end
+end
+
+-- An unstyled sub-tag (heading.h1) takes its parent's style, as in Scintillua
+if not getmetatable(lexers) then
+	setmetatable(lexers, {__index = function(t, k)
+		local parent = type(k) == 'string' and k:match('^(STYLE_.+)_[^_]+$')
+		if parent then return t[parent] end
+	end})
+end
+
+-- editor UI
+-- back:default: no editor background of its own, so the terminal's shows through
+lexers.STYLE_DEFAULT = 'fore:' .. c.fg .. ',back:default'
+lexers.STYLE_NOTHING = 'back:default'
+lexers.STYLE_CURSOR = 'fore:' .. c.bg .. ',back:' .. c.muted -- secondary cursors
+lexers.STYLE_CURSOR_PRIMARY = 'fore:' .. c.bg .. ',back:' .. c.fg
+lexers.STYLE_CURSOR_LINE = 'back:' .. c.bg_alt
+-- keep_attribute: comments stay italic under these tints (later vis; 0.9 ignores it)
+lexers.STYLE_COLOR_COLUMN = 'back:' .. c.colorcolumn .. ',keep_attribute'
+lexers.STYLE_SELECTION = 'back:' .. c.bg_sel .. ',keep_attribute'
+lexers.STYLE_LINENUMBER = fg('comment')
+lexers.STYLE_LINENUMBER_CURSOR = fg('fg_bright', 'bold')
+-- no fill of its own: vis-modal's pills sit on the editor's background
+lexers.STYLE_STATUS = 'fore:' .. c.comment .. ',back:default'
+lexers.STYLE_STATUS_FOCUSED = 'fore:' .. c.muted .. ',back:default'
+lexers.STYLE_SEPARATOR = fg('border')
+lexers.STYLE_INFO = fg('fg')
+lexers.STYLE_EOF = fg('bg_sel')
+lexers.STYLE_WHITESPACE = fg('whitespace')
+
+-- tags with no syntax role
+lexers.STYLE_ERROR = fg('red')
+lexers.STYLE_UNDERLINE = 'underlined'
+lexers.STYLE_HR = fg('comment')
+lexers.STYLE_ERROR_INDENT = 'back:' .. c.diff_delete -- YAML
+lexers.STYLE_FILENAME = fg('blue') -- compiler output
+lexers.STYLE_MESSAGE = fg('fg')
+lexers.STYLE_TAG_DAY = fg('yellow') -- Taskpaper
+"""
+
+VIS_PLUGINS = r"""
+-- The plugins' colors. Themes load after the plugins; delete this part to keep theirs
+
+-- vis-modal's pills: the mode's colored by mode (normal blue, insert green,
+-- visual violet, replace red), the rest bg_sel, and all bg_sel without focus.
+-- STYLES is edited in place: modal holds a reference
+local modal = package.loaded['plugins/vis-modal']
+if modal then
+	local accents = {
+		[vis.modes.NORMAL] = c.blue,
+		[vis.modes.OPERATOR_PENDING] = c.blue,
+		[vis.modes.INSERT] = c.green,
+		[vis.modes.VISUAL] = c.violet,
+		[vis.modes.VISUAL_LINE] = c.violet,
+		[vis.modes.REPLACE] = c.red,
+	}
+	local pill = 'fore:' .. c.muted .. ',back:' .. c.bg_sel
+	for m, styles in pairs(modal.STYLES) do
+		styles.REGULAR = 'fore:' .. c.bg_dark .. ',back:' .. (accents[m] or c.blue) .. ',bold'
+		styles.INVERTED = pill
+	end
+	modal.STYLES.UNFOCUSED.REGULAR = pill
+end
+
+-- vis-lspc: problems underlined in their color, over any background
+local lspc = package.loaded['plugins/vis-lspc']
+if lspc then
+	for severity, color in pairs({error = 'red', warning = 'yellow', information = 'blue', hint = 'cyan'}) do
+		lspc.diagnostic_styles[severity] = fg(color, 'underlined,back:' .. keep_bg)
+	end
+end
+
+-- config/diagnostics: messages on tinted backgrounds, like Neovim's diagnostic virtual text
+local diagnostics = package.loaded['config/diagnostics']
+if diagnostics then
+	local severities = {{'red', c.diag_error}, {'yellow', c.diag_warn}, {'blue', c.diag_info}, {'cyan', c.diag_hint}}
+	for s, colors in ipairs(severities) do
+		diagnostics.styles.message[s] = fg(colors[1]) .. ',back:' .. colors[2]
+		diagnostics.styles.count[s] = fg(colors[1]) .. ',back:' .. c.bg_sel
+	end
+	diagnostics.styles.gap = 'back:' .. c.bg_sel
+end
+
+-- vis-gitsigns: added, changed and removed lines
+local gitsigns = package.loaded['plugins/vis-gitsigns']
+if gitsigns then
+	gitsigns.colors.add = c.green
+	gitsigns.colors.change = c.blue
+	gitsigns.colors.removed = c.red
+	gitsigns.base = c.bg -- bar and background tints fade into it
+	gitsigns.shade = c.bg_alt -- the sign display's strip, one shade above the editor
+	gitsigns.blame_style = fg('comment', 'italics')
+end
+
+-- vis-indent-guides: the whitespace color, as Neovim's indent guides
+local guides = package.loaded['plugins/vis-indent-guides']
+if guides then
+	guides.style = fg('whitespace')
+end
+
+-- vis-oil: folders in blue
+local oil = package.loaded['plugins/vis-oil']
+if oil then
+	oil.styles.dir = fg('blue')
+end
+"""
+
+
+def vis(spec):
+    """A vis theme: the editor UI, the syntax tags by SYNTAX, and vis-modal, vis-lspc, vis-gitsigns and other plugins."""
+    c = colours(spec)
+    names = "".join(f"\t{n} = '{v}',\n" for n, v in c.items() if isinstance(v, str))
+
+    def style(tag):
+        role, extra = (VIS_SYNTAX[tag], "") if isinstance(VIS_SYNTAX[tag], str) else VIS_SYNTAX[tag]
+        name, st, _ = SYNTAX[role]
+        attrs = ",".join([VIS_ATTRS[s] for s in st.split()] + ([extra] if extra else []))
+        value = f"fg('{name}'" + (f", '{attrs}'" if attrs else "") + ")" if name else f"'{attrs}'"
+        return f"lexers.STYLE_{tag} = {value} -- {role}\n"
+
+    return (
+        header(spec, "--")
+        + "\nlocal lexers = vis.lexers\n\n-- the colour names and derived shades\nlocal c = {\n"
+        + names
+        + "}\n"
+        + VIS_SETUP
+        + "\n-- syntax (vis tag = syntax role)\n"
+        + "".join(style(tag) for tag in VIS_SYNTAX)
+        + VIS_PLUGINS
+    )
+
+
 # --------------------------------------------------------------------------- general use
 
 
@@ -3636,6 +3855,7 @@ PER_VARIANT = [
     ("sublime", "general/sublime/{slug}.sublime-color-scheme", sublime),
     ("vim", "vim/colors/{slug}.vim", vim),
     ("micro", "general/micro/{slug}.micro", micro),
+    ("vis", "vis/{slug}.lua", vis),
     ("emacs", "general/emacs/{slug}-theme.el", emacs),
     ("base16", "general/base16/{slug}.yaml", base16_yaml),
     ("kitty", "general/kitty/{slug}.conf", kitty),
@@ -3783,6 +4003,7 @@ GENERATED = [
     "general/yazi/*/*",
     "colors/*",
     "vim/colors/*",
+    "vis/*.lua",
     "lua/lualine/themes/*",
     "lua/rime/palettes/*",
     "vscode/themes/*",

@@ -157,6 +157,7 @@ class SyntaxRoles(unittest.TestCase):
             "Helix": self.roles_used_by(build.helix),
             "Vim": self.roles_used_by(build.vim),
             "micro": self.roles_used_by(build.micro),
+            "vis": self.roles_used_by(build.vis),
             "Emacs": self.roles_used_by(build.emacs),
             "Obsidian": self.roles_used_by(build.obsidian),
             "fish": self.roles_used_by(build.fish),
