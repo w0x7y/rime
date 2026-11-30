@@ -5,7 +5,7 @@ description: a rime theme for the vis editor, with vis-ts-highlight and plugin c
 
 # vis
 
-a theme per variant for [vis](https://github.com/martanne/vis). it colors the editor, the lexers' syntax tags and the finer tags vis-ts-highlight and vis-semantic-tokens look up, so conditionals, parameters and macros get their own colors. when they're loaded it also colors vis-modal's mode pills, vis-lspc's diagnostics, vis-gitsigns, vis-indent-guides and vis-oil. it works on vis 0.9 and later, and was tested on a build from after 0.9.
+a theme per variant for [vis](https://github.com/martanne/vis). it colors the editor, the lexers' syntax tags and the finer tags vis-ts-highlight and vis-semantic-tokens look up, so conditionals, parameters and macros get their own colors. when they're loaded it also colors vis-modal's mode pills, vis-lspc's diagnostics, vis-gitsigns, vis-indent-guides and vis-diredit. it works on vis 0.9 and later, and was tested on a build from after 0.9.
 
 {{downloads}}
 

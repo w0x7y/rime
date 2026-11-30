@@ -10,7 +10,11 @@ A theme per variant for [vis](https://github.com/martanne/vis):
 | `:set theme rime-abyss`   | Rime Abyss   |
 | `:set theme rime-frost`   | Rime Frost   |
 
-It covers the editor UI, the Scintillua lexers' styles and the finer tags that vis-ts-highlight and vis-semantic-tokens look up, such as `STYLE_KEYWORD_CONDITIONAL`, `STYLE_VARIABLE_PARAMETER` and `STYLE_FUNCTION_MACRO`. It also colors these plugins when they're loaded, and leaves them alone when they aren't: vis-modal's mode pills, vis-lspc's diagnostics, vis-gitsigns, vis-indent-guides, vis-oil and a `config/diagnostics` module with `styles.message`, `styles.count` and `styles.gap`.
+![Rime in vis, with vis's own TypeScript lexer](screenshots/rime.png)
+
+The other variants are in [screenshots/](screenshots).
+
+It covers the editor UI, the Scintillua lexers' styles and the finer tags that vis-ts-highlight and vis-semantic-tokens look up, such as `STYLE_KEYWORD_CONDITIONAL`, `STYLE_VARIABLE_PARAMETER` and `STYLE_FUNCTION_MACRO`. It also colors these plugins when they're loaded, and leaves them alone when they aren't: vis-modal's mode pills, vis-lspc's diagnostics, vis-gitsigns, vis-indent-guides, vis-diredit and a `config/diagnostics` module with `styles.message`, `styles.count` and `styles.gap`.
 
 It works on vis 0.9 and later, and was tested on a build of vis from after 0.9.
 
@@ -27,6 +31,12 @@ Then run `:set theme rime`, or put it in `visrc.lua`:
 vis.events.subscribe(vis.events.INIT, function()
 	vis:command('set theme rime')
 end)
+```
+
+With [vis-plug](https://github.com/erf/vis-plug) instead, name the variant's file, and vis-plug sets the theme on start:
+
+```lua
+{ 'w0x7y/rime', theme = 'vis/rime' },
 ```
 
 ## Notes
