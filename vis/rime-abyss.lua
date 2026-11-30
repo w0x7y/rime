@@ -214,8 +214,8 @@ if guides then
 	guides.style = fg('whitespace')
 end
 
--- vis-oil: folders in blue
-local oil = package.loaded['plugins/vis-oil']
-if oil then
-	oil.styles.dir = fg('blue')
+-- vis-diredit: folders in blue
+local diredit = package.loaded['plugins/vis-diredit']
+if diredit then
+	diredit.styles.dir = fg('blue')
 end
