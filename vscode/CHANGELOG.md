@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Parameters are peach and macros lime, hues no other kind of code uses, so they stand out from variables and from function calls. Parameters were the plain text color and macros teal.
+- Parameters are peach and macros lime, hues no other kind of code uses, so they stand out from variables and from function calls. Parameters were the plain text color and macros teal. Rime Abyss has no yellow or orange, so there parameters are a light rose and macros aqua.
 
 ## 0.5.1
 

@@ -19,4 +19,5 @@ return {
 	base0D = "#6b9cf4",
 	base0E = "#937ff2",
 	base0F = "#7182a8",
+	shades = { parameter = "#f2bdca", macro = "#76d2dc" },
 }

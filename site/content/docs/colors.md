@@ -13,7 +13,7 @@ the rows marked derived are shades, blends of the color names. `bg_dark` is the 
 
 glacier has a lighter background (`bg`), and aurora and abyss darker ones. glacier's `comment` is a little lighter too, so comments stay readable on it.
 
-`border` is the line between panes. the other derived shades are for the editors: `colorcolumn`, `whitespace`, `search`, the diff backgrounds `diff_add`, `diff_change`, `diff_text` and `diff_delete`, and the diagnostic backgrounds `diag_error`, `diag_warn`, `diag_info`, `diag_hint` and `diag_ok`. `parameter` (peach, halfway from red to yellow) and `macro` (lime, halfway from green to yellow) color parameters and macros in a hue no other syntax role uses. [delta](/ports/delta) blends its removed and added lines the same way as `diff_delete` and `diff_add`. neovim's `on_colors` gets all of these names, and the plugin blends the shades the same way `tools/build.py` does, so they match in every port.
+`border` is the line between panes. the other derived shades are for the editors: `colorcolumn`, `whitespace`, `search`, the diff backgrounds `diff_add`, `diff_change`, `diff_text` and `diff_delete`, and the diagnostic backgrounds `diag_error`, `diag_warn`, `diag_info`, `diag_hint` and `diag_ok`. `parameter` (peach, halfway from red to yellow) and `macro` (lime, halfway from green to yellow) color parameters and macros in a hue no other syntax role uses. Rime Abyss has no yellow, so its palette sets its own: a light rose and an aqua. [delta](/ports/delta) blends its removed and added lines the same way as `diff_delete` and `diff_add`. neovim's `on_colors` gets all of these names, and the plugin blends the shades the same way `tools/build.py` does, so they match in every port.
 
 ## terminal colors
 

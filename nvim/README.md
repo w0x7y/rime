@@ -115,7 +115,7 @@ require("rime").setup({
 Color names available in `c`:
 
 - Base colors: `bg`, `bg_alt`, `bg_sel`, `comment`, `muted`, `fg`, `fg_bright`, `white`, `red`, `pink`, `yellow`, `green`, `cyan`, `blue`, `violet`, `steel`
-- Derived shades: `bg_dark` (the sidebar shade, darker than `bg` on dark variants and lighter on Rime Frost), `border`, `colorcolumn`, `whitespace`, `parameter` and `macro` (the peach and lime syntax colors of parameters and macros), `search`, `diff_add`, `diff_change`, `diff_text`, `diff_delete`, and the diagnostic virtual-text backgrounds `diag_error`, `diag_warn`, `diag_info`, `diag_hint`, `diag_ok`
+- Derived shades: `bg_dark` (the sidebar shade, darker than `bg` on dark variants and lighter on Rime Frost), `border`, `colorcolumn`, `whitespace`, `parameter` and `macro` (the peach and lime syntax colors of parameters and macros; Rime Abyss's own are a light rose and an aqua), `search`, `diff_add`, `diff_change`, `diff_text`, `diff_delete`, and the diagnostic virtual-text backgrounds `diag_error`, `diag_warn`, `diag_info`, `diag_hint`, `diag_ok`
 - `none`, meaning "NONE" (no color)
 
 ## Using the colors elsewhere

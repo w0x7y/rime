@@ -91,6 +91,10 @@ function M.colors(variant)
 	-- Derived shades come after on_colors so they follow any changed base colour,
 	-- but a shade set explicitly in on_colors is kept.
 	local blend = require("rime.util").blend
+	-- a variant's own shades (palettes/<slug>.json "shades"), unless on_colors set them
+	for name, colour in pairs(p.shades or {}) do
+		c[name] = c[name] or colour
+	end
 	-- the sidebar shade sits darker than the editor on a dark variant and lighter on a light one
 	if p.appearance == "light" then
 		c.bg_dark = c.bg_dark or blend(c.bg, "#ffffff", 0.5)
