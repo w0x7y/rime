@@ -1809,7 +1809,7 @@ def emacs(spec):
 # --------------------------------------------------------------------------- vis
 
 # vis's style tags (vis.lexers.STYLE_<tag>) and the syntax role each takes, with any attribute vis adds.
-# vis-treesitter and vis-semantic-tokens look up the finer tags (KEYWORD_CONDITIONAL, FUNCTION_MACRO...).
+# vis-ts-highlight and vis-semantic-tokens look up the finer tags (KEYWORD_CONDITIONAL, FUNCTION_MACRO...).
 VIS_SYNTAX = {
     "COMMENT": "comment",
     "STRING": "string",

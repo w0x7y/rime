@@ -10,7 +10,7 @@ A theme per variant for [vis](https://github.com/martanne/vis):
 | `:set theme rime-abyss`   | Rime Abyss   |
 | `:set theme rime-frost`   | Rime Frost   |
 
-It covers the editor UI, the Scintillua lexers' styles and the finer tags that vis-treesitter and vis-semantic-tokens look up, such as `STYLE_KEYWORD_CONDITIONAL`, `STYLE_VARIABLE_PARAMETER` and `STYLE_FUNCTION_MACRO`. It also colors these plugins when they're loaded, and leaves them alone when they aren't: vis-modal's mode pills, vis-lspc's diagnostics, vis-gitsigns, vis-indent-guides, vis-oil and a `config/diagnostics` module with `styles.message`, `styles.count` and `styles.gap`.
+It covers the editor UI, the Scintillua lexers' styles and the finer tags that vis-ts-highlight and vis-semantic-tokens look up, such as `STYLE_KEYWORD_CONDITIONAL`, `STYLE_VARIABLE_PARAMETER` and `STYLE_FUNCTION_MACRO`. It also colors these plugins when they're loaded, and leaves them alone when they aren't: vis-modal's mode pills, vis-lspc's diagnostics, vis-gitsigns, vis-indent-guides, vis-oil and a `config/diagnostics` module with `styles.message`, `styles.count` and `styles.gap`.
 
 It works on vis 0.9 and later, and was tested on a build of vis from after 0.9.
 
@@ -32,7 +32,7 @@ end)
 ## Notes
 
 - The editor has no background of its own (`back:default`), so the terminal's background shows through. Use a terminal theme from [general/](../general) for the matching color.
-- vis's own lexers put every keyword in one `STYLE_KEYWORD` tag, so `if`, `for` and `return` share the violet keyword color. With vis-treesitter, conditionals, loops, returns and exceptions get their own colors as in Neovim.
+- vis's own lexers put every keyword in one `STYLE_KEYWORD` tag, so `if`, `for` and `return` share the violet keyword color. With vis-ts-highlight, conditionals, loops, returns and exceptions get their own colors as in Neovim.
 - `STYLE_CLASS` takes the type color, `STYLE_TAG_CHARS` (`<`, `>`, `/>`) the punctuation color and `STYLE_EMBEDDED` (the delimiters around embedded code) the teal of `punctuation.special`. In LaTeX, commands are keyword violet, sections headings, environments type yellow and math number pink.
 - Errors, YAML indentation errors, compiler output's file names and Taskpaper's `@today` keep their own colors, since no other port has a role for them.
 - On vis 0.9 with `changecolors` on, the theme redefines the terminal palette and the default background turns black, so diagnostic underlines use black instead of the default background there.
