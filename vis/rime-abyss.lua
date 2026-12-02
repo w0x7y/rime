@@ -212,6 +212,7 @@ end
 local guides = package.loaded['plugins/vis-indent-guides']
 if guides then
 	guides.style = fg('whitespace')
+	guides.base = c.bg -- stock vis shades fade into it
 end
 
 -- vis-diredit: folders in blue
