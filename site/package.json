@@ -8,12 +8,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource/maple-mono": "^5.3.0",
-    "marked": "^18.1.2",
-    "shiki": "^4.5.0"
+    "@fontsource/maple-mono": "^6.0.1",
+    "marked": "^18.4.5",
+    "shiki": "^4.8.3"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.4",
-    "typescript": "^7.0.2"
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
   }
 }
